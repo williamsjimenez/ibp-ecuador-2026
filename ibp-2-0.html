@@ -1,1 +1,79 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Índice de Bienestar Policial 2.0 | Ecuador</title><link rel="stylesheet" href="./portal-nav.css"><link rel="stylesheet" href="./ibp-sat-2-0.css"><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"></head><body data-mode="ibp"><header><div class="wrap">Atlas territorial de bienestar policial · Ecuador<small>Versión 2.0 · Validación funcional</small></div></header><nav class="pnav" aria-label="Módulos"><div class="pnav-inner"><a href="./index.html">IBP 1.0</a><a href="./ibp-2-0.html" aria-current="page">IBP 2.0</a><a href="./sat-1-0.html">SAT 1.0</a><a href="./sat-2-0.html">SAT 2.0</a><a href="./catalogo-ibp-2-0.html">Catálogo 2.0</a></div></nav><main><h1>Índice de Bienestar Policial 2.0</h1><div class="notice" role="status">SIMULACIÓN NO OFICIAL · Escenario 2027. Los valores son sintéticos; no representan mediciones ni alertas reales. No utilizar para decisiones operativas.</div><div id="error" hidden class="error" role="alert"></div><div id="kpis" class="kpis"></div><p>Explora las cinco dimensiones, el índice compuesto y la batería de indicadores por subzona. La versión base contiene 58 indicadores; el escenario ampliado de 71 añade los 13 candidatos de encuesta exclusivamente como prueba de sensibilidad.</p><div class="tools"><label>Escenario<select id="scenario"><option value="base">Base · 58 indicadores</option><option value="expanded">Sensibilidad · 71 indicadores</option></select></label><label class="wide">Variable del mapa<select id="metric"></select></label><label>Zona<select id="zone"><option value="all">Todas</option></select></label><label>Buscar subzona<input id="search" type="search"></label></div><div class="stage"><section class="map-shell"><div id="map" aria-label="Mapa de subzonas"></div><div class="map-actions"><button id="mainland">Continente</button><button id="islands">Galápagos</button><button id="all">Todo Ecuador</button><label style="display:flex;align-items:center"><input type="checkbox" id="outlines"> Límites zonales</label></div><div id="legend" class="legend"></div></section><aside class="panel"><h2 id="territory"></h2><div id="detail"></div><h3>Perfil dimensional</h3><div id="profile"></div><h3 id="list-title">Subzonas</h3><div class="rank-list" id="rank"></div></aside></div><section class="section"><h2>Indicadores de la subzona seleccionada</h2><div class="tools"><label class="wide">Buscar indicador<input id="indicator-query" type="search"></label><label>Dimensión<select id="dim-filter"><option value="all">Todas</option></select></label><button id="csv">Descargar datos simulados CSV</button><a href="./catalogo-ibp-2-0.html">Consultar las 116 fichas</a></div><p id="table-count" class="small"></p><div class="table-wrap"><table><thead><tr><th>Indicador / estrato</th><th>Rol</th><th>Unidad</th><th>N</th><th>D</th><th>X original</th><th>S normalizado</th><th>Peso del escenario</th></tr></thead><tbody id="indicator-rows"></tbody></table></div></section><section class="section"><h2>Resultados territoriales completos</h2><div class="table-wrap"><table><thead><tr><th>Subzona</th><th>Zona</th><th>D01</th><th>D02</th><th>D03</th><th>D04</th><th>D05</th><th>IBP simulado</th><th>Clase relativa</th></tr></thead><tbody id="territory-rows"></tbody></table></div><details><summary>Metodología de la simulación</summary><p>Cinco dimensiones con igual peso de 20 %. Agregación por promedio simple de indicadores puntuables dentro de cada dimensión. Los percentiles P25, P50 y P75 se calculan sobre 26 subzonas. No se trasladan los cortes de 1.0. La cartografía existente se utiliza únicamente para las geometrías. Semilla 20261215; 3.068 observaciones agregadas simuladas, incluidas desagregaciones hipotéticas. Las medias territoriales no están ponderadas por población.</p><p>Fuente: batería de indicadores, memoria metodológica y base de validación simulada IBP 2.0 del paquete de consultoría. Los valores de entrada y resultados de 2.0 no son datos observados.</p><a href="./datos/ibp_2_0_simulacion.json">Datos y metadatos JSON</a></details></section></main><footer><div class="wrap">IBP y SAT 2.0 · Demostración metodológica · Simulación no oficial</div></footer><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="./ibp-sat-2-0.js"></script></body></html>
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Atlas interactivo del Índice de Bienestar Policial 2.0: simulación de 26 subzonas de Ecuador, índice global y cinco dimensiones.">
+  <title>Atlas IBP 2.0 | Ecuador</title>
+  <link rel="preconnect" href="https://unpkg.com">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="./styles.css?v=20261105-sin-frase">
+<link rel="stylesheet" href="./portal-nav.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="site-wrap mast-inner">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">◈</span><div><span class="eyebrow">ATLAS TERRITORIAL · ECUADOR</span><div class="brand-name">Índice de Bienestar Policial <span>2.0</span></div></div></div>
+      <div class="version">Simulación no oficial · Escenario 2027</div>
+    </div>
+  </header>
+<nav class="pnav" aria-label="Módulos del observatorio"><div class="pnav-inner"><span class="pnav-label">Explorar:</span><a href="./index.html">IBP 1.0</a><a href="./ibp-2-0.html" aria-current="page">IBP 2.0</a><a href="./sat-1-0.html">SAT 1.0</a><a href="./sat-2-0.html">SAT 2.0</a></div></nav>
+
+  <main class="site-wrap">
+    <section class="intro" aria-labelledby="main-title">
+      <div><div class="kicker">EXPLORADOR CARTOGRÁFICO</div><h1 id="main-title">El bienestar policial, visto desde el territorio.</h1><p>Consulta los resultados simulados del índice global y sus cinco dimensiones para las <strong>26 subzonas policiales</strong>. Cada resultado explica qué mide la puntuación y cuánto se aparta de la media nacional de referencia, calculada como el promedio simple de las 26 subzonas. Los colores son descriptivos; no representan categorías oficiales de riesgo.</p></div>
+      <div class="status"><div class="status-dot"></div><div><strong>SIMULACIÓN NO OFICIAL</strong><span>Datos sintéticos de 2027. No constituyen mediciones ni alertas reales.</span></div></div>
+    </section>
+    <section aria-label="Actualización del modelo IBP 2.0" style="margin:0 0 24px;padding:20px 24px;border:1px solid #d4e3ef;border-radius:12px;background:#f6faff;">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px">
+        <div><strong style="display:block;color:#1b4f78;font-size:1.05rem;margin-bottom:7px">IBP 2.0 · 116 indicadores</strong><span style="font-size:.94rem;color:#526e84;line-height:1.5">Escenario base de 58 indicadores puntuables. La batería completa incluye variables complementarias, de vigilancia y candidatas. El escenario de sensibilidad incorpora 13 candidatos adicionales de encuesta.</span></div>
+        <a class="download" href="./catalogo-ibp-2-0.html">Consultar los 116 indicadores</a>
+      </div>
+    </section>
+    <section class="kpis" aria-label="Resumen de resultados del índice">
+      <article class="kpi"><span>Unidades territoriales</span><strong id="kpi-territories">26</strong><small>24 provinciales y 2 metropolitanas</small></article>
+      <article class="kpi"><span>Media del índice global</span><strong id="kpi-mean">—</strong><small>Media no ponderada de subzonas</small></article>
+      <article class="kpi"><span>Mediana del índice global</span><strong id="kpi-median">—</strong><small>Escala de 0 a 100 puntos</small></article>
+      <article class="kpi"><span>Dimensiones analizadas</span><strong>05</strong><small><span id="scenario-count">58</span> puntuables · 116 en la batería</small></article>
+    </section>
+    <section class="workspace" aria-label="Atlas interactivo">
+      <div class="workspace-header"><div><h2>Resultados por subzona</h2><p>Selecciona una dimensión, haz clic en un territorio o activa la capa de riesgos. Las clases R4–R1 siempre se calculan desde el índice global IBP 2.0 simulado.</p></div><a class="download" id="download2" href="./datos/ibp_2_0_simulacion.json" download>↓ Descargar datos CSV</a></div>
+      <nav id="metrics" class="metrics" aria-label="Dimensión que se representa en el mapa"></nav>
+      <div class="filters">
+        <label>Escenario <select id="scenario-filter"><option value="base">Base · 58 indicadores</option><option value="expanded">Sensibilidad · 71 indicadores</option></select></label>
+        <label>Zona policial <select id="zone-filter"><option value="all">Todas las zonas</option></select></label>
+        <label>Color según <select id="scale-filter"><option value="observed">Rango observado</option><option value="fixed">Escala fija de 0 a 100</option></select></label>
+        <label class="toggle"><input id="show-zones" type="checkbox"> <span>Mostrar límites zonales</span></label>
+        <label class="toggle risk-toggle"><input id="risk-layer" type="checkbox"> <span>Colorear mapa según riesgo R4–R1</span></label>
+      </div>
+      <div class="map-layout">
+        <div class="map-panel">
+          <div id="map" role="application" aria-label="Mapa interactivo de los resultados por subzona"></div>
+          <div class="map-top-actions" aria-label="Extensión del mapa"><button id="view-mainland">Continente</button><button id="view-islands">Galápagos</button><button id="view-all">Todo Ecuador</button></div>
+          <div class="map-caption"><div class="legend-name" id="legend-title">Índice global de bienestar policial</div><div class="legend-ramp" id="legend-ramp" aria-hidden="true"></div><div class="legend-values"><span id="legend-min">—</span><span id="legend-note">Colores relativos al rango observado</span><span id="legend-max">—</span></div><div class="map-benchmark" id="map-benchmark" aria-live="polite"></div><div class="risk-inline map-risk-help"><span class="risk-pill risk-r4">R4</span><span class="risk-pill risk-r3">R3</span><span class="risk-pill risk-r2">R2</span><span class="risk-pill risk-r1">R1</span><span>Rangos SAT 2.0 simulados del IBP global; activa el filtro de riesgo para colorear el mapa.</span></div></div>
+          <section class="metric-reading" aria-label="Interpretación del resultado" aria-live="polite">
+            <h3>Interpretación del resultado · <span id="reading-territory">Cañar</span></h3>
+            <p id="metric-meaning"></p>
+            <p id="metric-comparison" class="metric-comparison"></p>
+            <p id="proxy-note" class="proxy-note"></p>
+          </section>
+        </div>
+        <aside class="inspector" aria-label="Ficha territorial">
+          <div class="inspector-top"><span class="section-tag">FICHA TERRITORIAL</span><h3 id="selected-name">Cañar</h3><div class="selected-zone" id="selected-zone">Zona 6</div><div class="risk-inline"><span id="selected-risk" class="risk-pill">—</span><span id="selected-risk-description">Clasificación SAT 2.0 simulada · posición relativa del índice global</span></div></div>
+          <div class="focus"><div class="focus-value"><span id="focus-label">Índice global</span><strong id="focus-score">—</strong><small>de 100 puntos</small></div><div class="focus-bench"><span>Media subzonal <strong id="focus-mean">—</strong></span><span>Diferencia <strong id="focus-diff">—</strong></span><span>Puesto nacional <strong id="focus-rank">— / 26</strong></span></div></div>
+          <h4>Perfil de puntuaciones</h4>
+          <p class="profile-hint">Selecciona una barra para desplegar todos los indicadores de la dimensión, incluidos los de seguimiento y los propuestos.</p>
+          <div class="profile-guide"><span><i class="key-bar" aria-hidden="true"></i> Subzona</span><span><i class="key-mean" aria-hidden="true"></i> Media de 26 subzonas</span></div>
+          <div id="profile" class="profile"></div>
+          <div class="subzone-browser"><div class="subzone-browser-header"><h4 id="ranking-title">Ranking nacional · Índice global</h4><span id="list-count">26 de 26</span></div><input id="subzone-search" type="search" placeholder="Buscar dentro del ranking…" aria-label="Buscar subzona en el ranking"><div id="subzone-list" class="subzone-list" aria-label="Ranking descriptivo de 26 subzonas"></div><p class="ranking-footnote">Orden de mayor a menor puntuación simulada; los puestos cambian con la dimensión seleccionada.</p></div>
+        </aside>
+      </div>
+    </section>
+    <section class="reading-notes"><div><span class="section-tag">CÓMO INTERPRETAR</span><h2>Cómo interpretar el orden territorial.</h2><p>El ranking ordena puntuaciones <strong>simuladas</strong> y no constituye una clasificación institucional validada. La media de referencia es el promedio aritmético de las 26 subzonas, no el promedio del personal policial. Cada dimensión tiene un peso de 20 %; el índice base integra 58 indicadores y el escenario de sensibilidad, 71. Los indicadores complementarios y de vigilancia se muestran sin incorporarlos al cálculo.</p><p>Los valores originales conservan sus unidades y las puntuaciones normalizadas se representan en la escala de 0 a 100. No se pueden inferir diferencias reales, cambios longitudinales respecto del IBP 1.0 ni alertas institucionales.</p></div><div class="source-panel"><h3>Fuente y trazabilidad</h3><p><strong>Puntuaciones:</strong> base de validación sintética IBP 2.0, escenario 2027, semilla 20261215. No son datos oficiales.</p><p><strong>Definiciones:</strong> batería consolidada de 116 indicadores y memoria metodológica IBP 2.0.</p><p><strong>Límites:</strong> mismas geometrías subzonales y zonales del IBP 1.0.</p><a href="./datos/ibp_2_0_simulacion.json" download>Descargar datos y metadatos JSON ↗</a></div></section>
+  </main>
+  <footer class="footer"><div class="site-wrap footer-inner"><span>IBP 2.0 · Atlas de discusión científica</span><span>Simulación no oficial · Escenario 2027</span></div></footer>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="./datos-ibp-2-0.js?v=20261216-visual"></script>
+</body>
+</html>
